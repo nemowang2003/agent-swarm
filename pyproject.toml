@@ -1,0 +1,16 @@
+[project]
+name = "agent-swarm"
+version = "0.1.0"
+description = "Heterogeneous local coding-agent swarm with a shared message board, @mention wakeups, and git worktrees"
+requires-python = ">=3.14,<3.15"
+dependencies = ["textual>=3.0"]
+
+[project.scripts]
+agent-swarm = "agent_swarm.cli:main"
+
+[dependency-groups]
+build = ["uv_build>=0.13.5,<0.14"]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"

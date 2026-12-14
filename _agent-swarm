@@ -1,0 +1,35 @@
+#compdef agent-swarm
+
+_agent_swarm() {
+  local -a subcommands
+  subcommands=(
+    'start:Create a new swarm and launch the coordinator'
+    'watch:Open live TUI dashboard for a swarm'
+    'run:Run the swarm scheduler headlessly'
+    'list:List swarms and their status'
+    'profiles:List configured or discovered agent profiles'
+    'post:Post a message to the shared board'
+    'add:Add a worker and post its initial brief'
+    'status:Show swarm roster and states'
+    'board:Print shared message board posts'
+    'model:Switch model/effort on a waiting member'
+    'kill:Retire a worker, clean worktree & ephemeral session'
+    'close:Close swarm, retire remaining members, keep board archive'
+  )
+  _arguments -C \
+    '--config[Path to config.toml]:config file:_files' \
+    '--auto[Auto-discover local CLI profiles]' \
+    '--state-dir[Override swarm state directory]:state dir:_directories' \
+    '--version[Show version]' \
+    '(-h --help)'{-h,--help}'[Show help]' \
+    '1:subcommand:->subcmd' \
+    '*::arg:->args'
+
+  case "$state" in
+    subcmd)
+      _describe 'subcommand' subcommands
+      ;;
+  esac
+}
+
+_agent_swarm "$@"
